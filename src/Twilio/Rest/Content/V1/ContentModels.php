@@ -117,6 +117,14 @@ abstract class ContentModels
      * @property string $code
      * @property string $webviewSize
      * @property string $digitableLine
+     * @property string $latitude
+     * @property string $longitude
+     * @property string $label
+     * @property string $startTime RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+     * @property string $endTime RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+     * @property string $eventTitle
+     * @property string $eventDescription
+     * @property string $fallbackURL
     */
     public static function createCardAction(array $payload = []): CardAction
     {
@@ -680,6 +688,14 @@ class CardAction implements \JsonSerializable
      * @property string $code
      * @property string $webviewSize
      * @property string $digitableLine
+     * @property string $latitude
+     * @property string $longitude
+     * @property string $label
+     * @property string $startTime RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+     * @property string $endTime RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+     * @property string $eventTitle
+     * @property string $eventDescription
+     * @property string $fallbackURL
     */
         protected $type;
         protected $title;
@@ -689,6 +705,14 @@ class CardAction implements \JsonSerializable
         protected $code;
         protected $webviewSize;
         protected $digitableLine;
+        protected $latitude;
+        protected $longitude;
+        protected $label;
+        protected $startTime;
+        protected $endTime;
+        protected $eventTitle;
+        protected $eventDescription;
+        protected $fallbackURL;
     public function __construct(array $payload = []) {
         $this->type = Values::array_get($payload, 'type');
         $this->title = Values::array_get($payload, 'title');
@@ -698,6 +722,14 @@ class CardAction implements \JsonSerializable
         $this->code = Values::array_get($payload, 'code');
         $this->webviewSize = Values::array_get($payload, 'webview_size');
         $this->digitableLine = Values::array_get($payload, 'digitable_line');
+        $this->latitude = Values::array_get($payload, 'latitude');
+        $this->longitude = Values::array_get($payload, 'longitude');
+        $this->label = Values::array_get($payload, 'label');
+        $this->startTime = Values::array_get($payload, 'startTime');
+        $this->endTime = Values::array_get($payload, 'endTime');
+        $this->eventTitle = Values::array_get($payload, 'eventTitle');
+        $this->eventDescription = Values::array_get($payload, 'eventDescription');
+        $this->fallbackURL = Values::array_get($payload, 'fallbackURL');
     }
 
     public function toArray(): array
@@ -732,6 +764,30 @@ class CardAction implements \JsonSerializable
         }
         if (isset($this->digitableLine)) {
             $jsonString['digitable_line'] = $this->digitableLine;
+        }
+        if (isset($this->latitude)) {
+            $jsonString['latitude'] = $this->latitude;
+        }
+        if (isset($this->longitude)) {
+            $jsonString['longitude'] = $this->longitude;
+        }
+        if (isset($this->label)) {
+            $jsonString['label'] = $this->label;
+        }
+        if (isset($this->startTime)) {
+            $jsonString['startTime'] = $this->startTime;
+        }
+        if (isset($this->endTime)) {
+            $jsonString['endTime'] = $this->endTime;
+        }
+        if (isset($this->eventTitle)) {
+            $jsonString['eventTitle'] = $this->eventTitle;
+        }
+        if (isset($this->eventDescription)) {
+            $jsonString['eventDescription'] = $this->eventDescription;
+        }
+        if (isset($this->fallbackURL)) {
+            $jsonString['fallbackURL'] = $this->fallbackURL;
         }
         return $jsonString;
     }

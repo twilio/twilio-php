@@ -24,15 +24,19 @@ use Twilio\Version;
 use Twilio\InstanceContext;
 use Twilio\Http\Response;
 use Twilio\Metadata\ResourceMetadata;
+use Twilio\Rest\Serverless\V1\Service\Build\BuildStatusDetailList;
 use Twilio\Rest\Serverless\V1\Service\Build\BuildStatusList;
 
 
 /**
+ * @property BuildStatusDetailList $buildStatusDetails
  * @property BuildStatusList $buildStatus
+ * @method \Twilio\Rest\Serverless\V1\Service\Build\BuildStatusDetailContext buildStatusDetails()
  * @method \Twilio\Rest\Serverless\V1\Service\Build\BuildStatusContext buildStatus()
  */
 class BuildContext extends InstanceContext
     {
+    protected $_buildStatusDetails;
     protected $_buildStatus;
 
     /**
@@ -173,6 +177,22 @@ class BuildContext extends InstanceContext
         );
     }
 
+
+    /**
+     * Access the buildStatusDetails
+     */
+    protected function getBuildStatusDetails(): BuildStatusDetailList
+    {
+        if (!$this->_buildStatusDetails) {
+            $this->_buildStatusDetails = new BuildStatusDetailList(
+                $this->version,
+                $this->solution['serviceSid'],
+                $this->solution['sid']
+            );
+        }
+
+        return $this->_buildStatusDetails;
+    }
 
     /**
      * Access the buildStatus

@@ -19,6 +19,14 @@ use Twilio\Values;
 abstract class QueryJobModels
 {
     /**
+     * @property string $timezone Optional IANA timezone identifier used to evaluate and group time-based fields. Defaults to `UTC`.
+    */
+    public static function createInsightsQueryRequestProperties(array $payload = []): InsightsQueryRequestProperties
+    {
+        return new InsightsQueryRequestProperties($payload);
+    }
+
+    /**
      * @property string $op
      * @property string $field
      * @property string[] $values
@@ -59,6 +67,7 @@ abstract class QueryJobModels
 
     /**
      * @property string $domain The business domain to execute the query against
+     * @property InsightsQueryRequestProperties $properties
      * @property QueryDefinition $query
     */
     public static function createInsightsQueryRequest(array $payload = []): InsightsQueryRequest
@@ -77,6 +86,32 @@ abstract class QueryJobModels
         return new OperationError($payload);
     }
 
+}
+
+class InsightsQueryRequestProperties implements \JsonSerializable
+{
+    /**
+     * @property string $timezone Optional IANA timezone identifier used to evaluate and group time-based fields. Defaults to `UTC`.
+    */
+        protected $timezone;
+    public function __construct(array $payload = []) {
+        $this->timezone = Values::array_get($payload, 'timezone');
+    }
+
+    public function toArray(): array
+    {
+        return $this->jsonSerialize();
+    }
+
+    public function jsonSerialize(): array
+    {
+        $jsonString = [
+        ];
+        if (isset($this->timezone)) {
+            $jsonString['timezone'] = $this->timezone;
+        }
+        return $jsonString;
+    }
 }
 
 class QueryDefinitionFiltersExpressions implements \JsonSerializable
@@ -229,12 +264,15 @@ class InsightsQueryRequest implements \JsonSerializable
 {
     /**
      * @property string $domain The business domain to execute the query against
+     * @property InsightsQueryRequestProperties $properties
      * @property QueryDefinition $query
     */
         protected $domain;
+        protected $properties;
         protected $query;
     public function __construct(array $payload = []) {
         $this->domain = Values::array_get($payload, 'domain');
+        $this->properties = Values::array_get($payload, 'properties');
         $this->query = Values::array_get($payload, 'query');
     }
 
@@ -252,6 +290,9 @@ class InsightsQueryRequest implements \JsonSerializable
         }
         if (isset($this->domain)) {
             $jsonString['domain'] = $this->domain;
+        }
+        if (isset($this->properties)) {
+            $jsonString['properties'] = $this->properties;
         }
         return $jsonString;
     }

@@ -115,6 +115,8 @@ class CallList extends ListResource
                 $options['trim'],
             'CallerId' =>
                 $options['callerId'],
+            'CallerDisplayName' =>
+                $options['callerDisplayName'],
             'MachineDetectionSpeechThreshold' =>
                 $options['machineDetectionSpeechThreshold'],
             'MachineDetectionSpeechEndThreshold' =>

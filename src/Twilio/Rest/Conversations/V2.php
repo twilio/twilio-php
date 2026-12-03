@@ -21,6 +21,7 @@ use Twilio\InstanceContext;
 use Twilio\Rest\Conversations\V2\ActionList;
 use Twilio\Rest\Conversations\V2\CommunicationList;
 use Twilio\Rest\Conversations\V2\ConfigurationList;
+use Twilio\Rest\Conversations\V2\ContextList;
 use Twilio\Rest\Conversations\V2\ConversationList;
 use Twilio\Rest\Conversations\V2\OperationList;
 use Twilio\Rest\Conversations\V2\ParticipantList;
@@ -30,6 +31,7 @@ use Twilio\Version;
  * @property ActionList $actions
  * @property CommunicationList $communications
  * @property ConfigurationList $configurations
+ * @property ContextList $contexts
  * @property ConversationList $conversations
  * @property OperationList $operations
  * @property ParticipantList $participants
@@ -38,6 +40,7 @@ use Twilio\Version;
  * @method \Twilio\Rest\Conversations\V2\ActionContext actions(string $conversationId, string $actionId)
  * @method \Twilio\Rest\Conversations\V2\ParticipantContext participants(string $conversationId, string $id)
  * @method \Twilio\Rest\Conversations\V2\CommunicationContext communications(string $conversationId, string $id)
+ * @method \Twilio\Rest\Conversations\V2\ContextContext contexts(string $conversationId, string $contextId)
  * @method \Twilio\Rest\Conversations\V2\OperationContext operations(string $id)
  */
 class V2 extends Version
@@ -45,6 +48,7 @@ class V2 extends Version
     protected $_actions;
     protected $_communications;
     protected $_configurations;
+    protected $_contexts;
     protected $_conversations;
     protected $_operations;
     protected $_participants;
@@ -82,6 +86,14 @@ class V2 extends Version
             $this->_configurations = new ConfigurationList($this);
         }
         return $this->_configurations;
+    }
+
+    protected function getContexts(): ContextList
+    {
+        if (!$this->_contexts) {
+            $this->_contexts = new ContextList($this);
+        }
+        return $this->_contexts;
     }
 
     protected function getConversations(): ConversationList

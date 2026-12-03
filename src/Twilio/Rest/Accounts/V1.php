@@ -24,6 +24,7 @@ use Twilio\Rest\Accounts\V1\BulkContactsList;
 use Twilio\Rest\Accounts\V1\ComplianceSignalsCheckList;
 use Twilio\Rest\Accounts\V1\CredentialList;
 use Twilio\Rest\Accounts\V1\MessagingGeopermissionsList;
+use Twilio\Rest\Accounts\V1\MessagingSmsPumpingProtectionList;
 use Twilio\Rest\Accounts\V1\SafelistList;
 use Twilio\Rest\Accounts\V1\SecondaryAuthTokenList;
 use Twilio\Version;
@@ -35,6 +36,7 @@ use Twilio\Version;
  * @property ComplianceSignalsCheckList $complianceSignalsCheck
  * @property CredentialList $credentials
  * @property MessagingGeopermissionsList $messagingGeopermissions
+ * @property MessagingSmsPumpingProtectionList $messagingSmsPumpingProtection
  * @property SafelistList $safelist
  * @property SecondaryAuthTokenList $secondaryAuthToken
  */
@@ -46,6 +48,7 @@ class V1 extends Version
     protected $_complianceSignalsCheck;
     protected $_credentials;
     protected $_messagingGeopermissions;
+    protected $_messagingSmsPumpingProtection;
     protected $_safelist;
     protected $_secondaryAuthToken;
 
@@ -106,6 +109,14 @@ class V1 extends Version
             $this->_messagingGeopermissions = new MessagingGeopermissionsList($this);
         }
         return $this->_messagingGeopermissions;
+    }
+
+    protected function getMessagingSmsPumpingProtection(): MessagingSmsPumpingProtectionList
+    {
+        if (!$this->_messagingSmsPumpingProtection) {
+            $this->_messagingSmsPumpingProtection = new MessagingSmsPumpingProtectionList($this);
+        }
+        return $this->_messagingSmsPumpingProtection;
     }
 
     protected function getSafelist(): SafelistList

@@ -22,6 +22,7 @@ use Twilio\InstanceResource;
 use Twilio\Values;
 use Twilio\Version;
 use Twilio\Deserialize;
+use Twilio\Rest\Serverless\V1\Service\Build\BuildStatusDetailList;
 use Twilio\Rest\Serverless\V1\Service\Build\BuildStatusList;
 
 
@@ -41,6 +42,7 @@ use Twilio\Rest\Serverless\V1\Service\Build\BuildStatusList;
  */
 class BuildInstance extends InstanceResource
 {
+    protected $_buildStatusDetails;
     protected $_buildStatus;
 
     /**
@@ -115,6 +117,14 @@ class BuildInstance extends InstanceResource
     {
 
         return $this->proxy()->fetch();
+    }
+
+    /**
+     * Access the buildStatusDetails
+     */
+    protected function getBuildStatusDetails(): BuildStatusDetailList
+    {
+        return $this->proxy()->buildStatusDetails;
     }
 
     /**

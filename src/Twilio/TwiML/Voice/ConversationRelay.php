@@ -32,6 +32,15 @@ class ConversationRelay extends TwiML {
     }
 
     /**
+     * Add Failover child.
+     *
+     * @return Failover Child element.
+     */
+    public function failover(): Failover {
+        return $this->nest(new Failover());
+    }
+
+    /**
      * Add Parameter child.
      *
      * @param array $attributes Optional attributes
@@ -452,5 +461,15 @@ class ConversationRelay extends TwiML {
      */
     public function setConversationConfiguration($conversationConfiguration): self {
         return $this->setAttribute('conversationConfiguration', $conversationConfiguration);
+    }
+
+    /**
+     * Add TurnMinSilence attribute.
+     *
+     * @param string $turnMinSilence Minimum duration of silence that indicates the
+     *                               end of a turn
+     */
+    public function setTurnMinSilence($turnMinSilence): self {
+        return $this->setAttribute('turnMinSilence', $turnMinSilence);
     }
 }

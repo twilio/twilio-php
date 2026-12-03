@@ -39,6 +39,7 @@ use Twilio\Deserialize;
  * @property \DateTime|null $dateCreated
  * @property \DateTime|null $dateUpdated
  * @property array|null $sna
+ * @property string|null $riskResponse
  * @property string|null $url
  */
 class VerificationInstance extends InstanceResource
@@ -71,6 +72,7 @@ class VerificationInstance extends InstanceResource
             'dateCreated' => Deserialize::dateTime(Values::array_get($payload, 'date_created')),
             'dateUpdated' => Deserialize::dateTime(Values::array_get($payload, 'date_updated')),
             'sna' => Values::array_get($payload, 'sna'),
+            'riskResponse' => Values::array_get($payload, 'risk_response'),
             'url' => Values::array_get($payload, 'url'),
         ];
 
