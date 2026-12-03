@@ -106,6 +106,8 @@ class VerificationList extends ListResource
                 $options['riskCheck'],
             'Tags' =>
                 $options['tags'],
+            'Risk.TelemetryId' =>
+                $options['riskTelemetryId'],
         ]);
 
         $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded', 'Accept' => 'application/json' ]);

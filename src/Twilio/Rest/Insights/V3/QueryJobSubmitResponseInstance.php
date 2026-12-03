@@ -75,6 +75,18 @@ class QueryJobSubmitResponseInstance extends InstanceResource
     }
 
     /**
+     * Delete the QueryJobStatusResponseInstance
+     *
+     * @return QueryJobStatusResponseInstance Deleted QueryJobStatusResponseInstance
+     * @throws TwilioException When an HTTP error occurs.
+     */
+    public function delete(): QueryJobStatusResponseInstance
+    {
+
+        return $this->proxy()->delete();
+    }
+
+    /**
      * Fetch the QueryJobStatusResponseInstance
      *
      * @return QueryJobStatusResponseInstance Fetched QueryJobStatusResponseInstance

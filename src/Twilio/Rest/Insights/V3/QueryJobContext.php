@@ -52,6 +52,62 @@ class QueryJobContext extends InstanceContext
     }
 
     /**
+     * Helper function for Delete
+     *
+     
+     * @return Response Deleted Response
+     * @throws TwilioException When an HTTP error occurs.
+     */
+    private function _delete(): Response
+    {
+        
+        $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded', 'Accept' => 'application/json' ]);
+        return $this->version->handleRequest('DELETE', $this->uri, [], [], $headers, "delete");
+    }
+
+    /**
+     * Delete the QueryJobStatusResponseInstance
+     *
+     
+     * @return QueryJobStatusResponseInstance Deleted QueryJobStatusResponseInstance
+     * @throws TwilioException When an HTTP error occurs.
+     */
+    public function delete(): QueryJobStatusResponseInstance
+    {
+        $response = $this->_delete();
+        
+        return new QueryJobStatusResponseInstance(
+            $this->version,
+            $response->getContent(),
+            $this->solution['operationId']
+        );
+    }
+
+    /**
+     * Delete the QueryJobStatusResponseInstance with Metadata
+     *
+     
+     * @return ResourceMetadata The Deleted Resource with Metadata
+     * @throws TwilioException When an HTTP error occurs.
+     */
+    public function deleteWithMetadata(): ResourceMetadata
+    {
+        $response = $this->_delete();
+        
+        $resource = new QueryJobStatusResponseInstance(
+                        $this->version,
+                        $response->getContent(),
+                        $this->solution['operationId']
+                    );
+        return new ResourceMetadata(
+            $resource,
+            $response->getStatusCode(),
+            $response->getHeaders()
+        );
+    }
+
+
+    /**
      * Helper function for Fetch
      *
      

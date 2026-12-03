@@ -13,13 +13,14 @@
  * Do not edit the class manually.
  */
 
-namespace Twilio\Rest\PreviewIam\Versionless;
+namespace Twilio\Rest\PreviewIam\Versionless\Organization;
 
 use Twilio\Options;
 use Twilio\Values;
 
 abstract class RoleAssignmentOptions
 {
+
 
     /**
      * @param string $identity
@@ -46,6 +47,7 @@ abstract class RoleAssignmentOptions
     }
 
 }
+
 
 
 class ReadRoleAssignmentOptions extends Options

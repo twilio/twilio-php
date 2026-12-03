@@ -164,6 +164,15 @@ class Dial extends TwiML {
     }
 
     /**
+     * Add CallerDisplayName attribute.
+     *
+     * @param string $callerDisplayName Display name to show in the SIP From header
+     */
+    public function setCallerDisplayName($callerDisplayName): self {
+        return $this->setAttribute('callerDisplayName', $callerDisplayName);
+    }
+
+    /**
      * Add Record attribute.
      *
      * @param string $record Record the call

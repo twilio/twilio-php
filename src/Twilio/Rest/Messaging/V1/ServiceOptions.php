@@ -79,6 +79,23 @@ abstract class ServiceOptions
 
 
 
+    /**
+     * @param string $friendlyNameQuery Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+     * @param string $senderSidQuery Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
+     * @return ReadServiceOptions Options builder
+     */
+    public static function read(
+        
+        string $friendlyNameQuery = Values::NONE,
+        string $senderSidQuery = Values::NONE
+
+    ): ReadServiceOptions
+    {
+        return new ReadServiceOptions(
+            $friendlyNameQuery,
+            $senderSidQuery
+        );
+    }
 
     /**
      * @param string $friendlyName A descriptive string that you create to describe the resource. It can be up to 64 characters long.
@@ -389,6 +406,57 @@ class CreateServiceOptions extends Options
 
 
 
+class ReadServiceOptions extends Options
+    {
+    /**
+     * @param string $friendlyNameQuery Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+     * @param string $senderSidQuery Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
+     */
+    public function __construct(
+        
+        string $friendlyNameQuery = Values::NONE,
+        string $senderSidQuery = Values::NONE
+
+    ) {
+        $this->options['friendlyNameQuery'] = $friendlyNameQuery;
+        $this->options['senderSidQuery'] = $senderSidQuery;
+    }
+
+    /**
+     * Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+     *
+     * @param string $friendlyNameQuery Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.
+     * @return $this Fluent Builder
+     */
+    public function setFriendlyNameQuery(string $friendlyNameQuery): self
+    {
+        $this->options['friendlyNameQuery'] = $friendlyNameQuery;
+        return $this;
+    }
+
+    /**
+     * Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
+     *
+     * @param string $senderSidQuery Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.
+     * @return $this Fluent Builder
+     */
+    public function setSenderSidQuery(string $senderSidQuery): self
+    {
+        $this->options['senderSidQuery'] = $senderSidQuery;
+        return $this;
+    }
+
+    /**
+     * Provide a friendly representation
+     *
+     * @return string Machine friendly representation
+     */
+    public function __toString(): string
+    {
+        $options = \http_build_query(Values::of($this->options), '', ' ');
+        return '[Twilio.Messaging.V1.ReadServiceOptions ' . $options . ']';
+    }
+}
 
 class UpdateServiceOptions extends Options
     {

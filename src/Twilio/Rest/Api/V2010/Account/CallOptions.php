@@ -44,6 +44,7 @@ abstract class CallOptions
      * @param string[] $recordingStatusCallbackEvent The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
      * @param string $trim Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
      * @param string $callerId The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+     * @param string $callerDisplayName The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
      * @param int $machineDetectionSpeechThreshold The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
      * @param int $machineDetectionSpeechEndThreshold The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
      * @param int $machineDetectionSilenceTimeout The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -84,6 +85,7 @@ abstract class CallOptions
         array $recordingStatusCallbackEvent = Values::ARRAY_NONE,
         string $trim = Values::NONE,
         string $callerId = Values::NONE,
+        string $callerDisplayName = Values::NONE,
         int $machineDetectionSpeechThreshold = Values::INT_NONE,
         int $machineDetectionSpeechEndThreshold = Values::INT_NONE,
         int $machineDetectionSilenceTimeout = Values::INT_NONE,
@@ -124,6 +126,7 @@ abstract class CallOptions
             $recordingStatusCallbackEvent,
             $trim,
             $callerId,
+            $callerDisplayName,
             $machineDetectionSpeechThreshold,
             $machineDetectionSpeechEndThreshold,
             $machineDetectionSilenceTimeout,
@@ -251,6 +254,7 @@ class CreateCallOptions extends Options
      * @param string[] $recordingStatusCallbackEvent The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
      * @param string $trim Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
      * @param string $callerId The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+     * @param string $callerDisplayName The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
      * @param int $machineDetectionSpeechThreshold The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
      * @param int $machineDetectionSpeechEndThreshold The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
      * @param int $machineDetectionSilenceTimeout The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -290,6 +294,7 @@ class CreateCallOptions extends Options
         array $recordingStatusCallbackEvent = Values::ARRAY_NONE,
         string $trim = Values::NONE,
         string $callerId = Values::NONE,
+        string $callerDisplayName = Values::NONE,
         int $machineDetectionSpeechThreshold = Values::INT_NONE,
         int $machineDetectionSpeechEndThreshold = Values::INT_NONE,
         int $machineDetectionSilenceTimeout = Values::INT_NONE,
@@ -328,6 +333,7 @@ class CreateCallOptions extends Options
         $this->options['recordingStatusCallbackEvent'] = $recordingStatusCallbackEvent;
         $this->options['trim'] = $trim;
         $this->options['callerId'] = $callerId;
+        $this->options['callerDisplayName'] = $callerDisplayName;
         $this->options['machineDetectionSpeechThreshold'] = $machineDetectionSpeechThreshold;
         $this->options['machineDetectionSpeechEndThreshold'] = $machineDetectionSpeechEndThreshold;
         $this->options['machineDetectionSilenceTimeout'] = $machineDetectionSilenceTimeout;
@@ -616,6 +622,18 @@ class CreateCallOptions extends Options
     public function setCallerId(string $callerId): self
     {
         $this->options['callerId'] = $callerId;
+        return $this;
+    }
+
+    /**
+     * The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
+     *
+     * @param string $callerDisplayName The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
+     * @return $this Fluent Builder
+     */
+    public function setCallerDisplayName(string $callerDisplayName): self
+    {
+        $this->options['callerDisplayName'] = $callerDisplayName;
         return $this;
     }
 

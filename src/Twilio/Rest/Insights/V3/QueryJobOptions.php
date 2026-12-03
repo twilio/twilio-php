@@ -36,6 +36,7 @@ abstract class QueryJobOptions
     }
 
 
+
     /**
      * @param int $pageSize The maximum number of resources to return
      * @param string $pageToken Token for pagination
@@ -95,6 +96,7 @@ class CreateQueryJobOptions extends Options
         return '[Twilio.Insights.V3.CreateQueryJobOptions ' . $options . ']';
     }
 }
+
 
 
 class ReadQueryJobOptions extends Options
