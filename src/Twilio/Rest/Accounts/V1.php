@@ -24,6 +24,7 @@ use Twilio\Rest\Accounts\V1\BulkContactsList;
 use Twilio\Rest\Accounts\V1\ComplianceSignalsCheckList;
 use Twilio\Rest\Accounts\V1\CredentialList;
 use Twilio\Rest\Accounts\V1\MessagingGeopermissionsList;
+use Twilio\Rest\Accounts\V1\MessagingGeopermissionsInheritanceList;
 use Twilio\Rest\Accounts\V1\MessagingSmsPumpingProtectionList;
 use Twilio\Rest\Accounts\V1\SafelistList;
 use Twilio\Rest\Accounts\V1\SecondaryAuthTokenList;
@@ -36,6 +37,7 @@ use Twilio\Version;
  * @property ComplianceSignalsCheckList $complianceSignalsCheck
  * @property CredentialList $credentials
  * @property MessagingGeopermissionsList $messagingGeopermissions
+ * @property MessagingGeopermissionsInheritanceList $messagingGeopermissionsInheritance
  * @property MessagingSmsPumpingProtectionList $messagingSmsPumpingProtection
  * @property SafelistList $safelist
  * @property SecondaryAuthTokenList $secondaryAuthToken
@@ -48,6 +50,7 @@ class V1 extends Version
     protected $_complianceSignalsCheck;
     protected $_credentials;
     protected $_messagingGeopermissions;
+    protected $_messagingGeopermissionsInheritance;
     protected $_messagingSmsPumpingProtection;
     protected $_safelist;
     protected $_secondaryAuthToken;
@@ -109,6 +112,14 @@ class V1 extends Version
             $this->_messagingGeopermissions = new MessagingGeopermissionsList($this);
         }
         return $this->_messagingGeopermissions;
+    }
+
+    protected function getMessagingGeopermissionsInheritance(): MessagingGeopermissionsInheritanceList
+    {
+        if (!$this->_messagingGeopermissionsInheritance) {
+            $this->_messagingGeopermissionsInheritance = new MessagingGeopermissionsInheritanceList($this);
+        }
+        return $this->_messagingGeopermissionsInheritance;
     }
 
     protected function getMessagingSmsPumpingProtection(): MessagingSmsPumpingProtectionList

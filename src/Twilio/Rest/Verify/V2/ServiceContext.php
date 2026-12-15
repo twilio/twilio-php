@@ -51,6 +51,7 @@ use Twilio\Rest\Verify\V2\Service\NewChallengeList;
  * @property MessagingConfigurationList $messagingConfigurations
  * @property ApproveChallengeList $approveChallenge
  * @property NewChallengeList $newChallenge
+ * @method \Twilio\Rest\Verify\V2\Service\AitProtectionContext aitProtection(string $channel)
  * @method \Twilio\Rest\Verify\V2\Service\VerificationContext verifications(string $sid)
  * @method \Twilio\Rest\Verify\V2\Service\AccessTokenContext accessTokens(string $sid)
  * @method \Twilio\Rest\Verify\V2\Service\WebhookContext webhooks(string $sid)
@@ -263,6 +264,12 @@ class ServiceContext extends InstanceContext
                 $options['passkeysDiscoverableCredentials'],
             'Passkeys.UserVerification' =>
                 $options['passkeysUserVerification'],
+            'Email.From' =>
+                $options['emailFrom'],
+            'Email.FromName' =>
+                $options['emailFromName'],
+            'Email.TemplateId' =>
+                $options['emailTemplateId'],
             'VerifyEventSubscriptionEnabled' =>
                 Serialize::booleanToString($options['verifyEventSubscriptionEnabled']),
         ]);

@@ -19,6 +19,7 @@ use Twilio\Domain;
 use Twilio\Exceptions\TwilioException;
 use Twilio\InstanceContext;
 use Twilio\Rest\Lookups\V2\BucketList;
+use Twilio\Rest\Lookups\V2\JobList;
 use Twilio\Rest\Lookups\V2\LookupOverrideList;
 use Twilio\Rest\Lookups\V2\PhoneNumberList;
 use Twilio\Rest\Lookups\V2\QueryList;
@@ -27,17 +28,20 @@ use Twilio\Version;
 
 /**
  * @property BucketList $bucket
+ * @property JobList $jobs
  * @property LookupOverrideList $lookupOverrides
  * @property PhoneNumberList $phoneNumbers
  * @property QueryList $query
  * @property RateLimitList $rateLimits
  * @method \Twilio\Rest\Lookups\V2\PhoneNumberContext phoneNumbers(string $phoneNumber)
+ * @method \Twilio\Rest\Lookups\V2\JobContext jobs(string $jobSid)
  * @method \Twilio\Rest\Lookups\V2\BucketContext bucket(string $field, string $bucket)
  * @method \Twilio\Rest\Lookups\V2\LookupOverrideContext lookupOverrides(string $field, string $phoneNumber)
  */
 class V2 extends Version
 {
     protected $_bucket;
+    protected $_jobs;
     protected $_lookupOverrides;
     protected $_phoneNumbers;
     protected $_query;
@@ -60,6 +64,14 @@ class V2 extends Version
             $this->_bucket = new BucketList($this);
         }
         return $this->_bucket;
+    }
+
+    protected function getJobs(): JobList
+    {
+        if (!$this->_jobs) {
+            $this->_jobs = new JobList($this);
+        }
+        return $this->_jobs;
     }
 
     protected function getLookupOverrides(): LookupOverrideList
