@@ -131,7 +131,7 @@ class AccessToken {
         $now = \time();
 
         $grants = [];
-        if ($this->identity) {
+        if ($this->identity !== null && $this->identity !== '') {
             $grants['identity'] = $this->identity;
         }
 

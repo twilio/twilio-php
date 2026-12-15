@@ -173,6 +173,35 @@ class AccessTokenTest extends UnitTest {
         $this->assertEquals('{}', \json_encode($payload->grants->task_router));
     }
 
+    public function testZeroIdentity(): void {
+        $scat = new AccessToken(self::ACCOUNT_SID, self::SIGNING_KEY_SID, 'secret');
+        $scat->setIdentity('0');
+
+        $token = $scat->toJWT();
+        $this->assertNotNull($token);
+        $payload = JWT::decode($token, 'secret');
+        $this->validateClaims($payload);
+
+        $grants = \json_decode(\json_encode($payload->grants), true);
+        $this->assertCount(1, $grants);
+        $this->assertArrayHasKey('identity', $grants);
+        $this->assertSame('0', $grants['identity']);
+    }
+
+    public function testZeroIdentityFromConstructor(): void {
+        $scat = new AccessToken(self::ACCOUNT_SID, self::SIGNING_KEY_SID, 'secret', 3600, '0');
+
+        $token = $scat->toJWT();
+        $this->assertNotNull($token);
+        $payload = JWT::decode($token, 'secret');
+        $this->validateClaims($payload);
+
+        $grants = \json_decode(\json_encode($payload->grants), true);
+        $this->assertCount(1, $grants);
+        $this->assertArrayHasKey('identity', $grants);
+        $this->assertSame('0', $grants['identity']);
+    }
+
     public function testVoiceGrant(): void {
         $scat = new AccessToken(self::ACCOUNT_SID, self::SIGNING_KEY_SID, 'secret');
         $scat->setIdentity('test identity');
