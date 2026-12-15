@@ -39,12 +39,22 @@ abstract class KnowledgeModels
     }
 
     /**
+     * @property string[] $includePatterns Patterns a URL must match to be crawled. Empty means all URLs.
+     * @property string[] $excludePatterns Patterns that exclude a matching URL from the crawl. Exclusion wins over inclusion.
+    */
+    public static function createWebUrlFilters(array $payload = []): WebUrlFilters
+    {
+        return new WebUrlFilters($payload);
+    }
+
+    /**
      * @property string $type Raw text knowledge sources
      * @property string $content The raw text content to be processed
      * @property string $url The URL to crawl for web content
      * @property int $crawlDepth The maximum depth to crawl from the source URL
      * @property string $crawlPeriod Frequency of re-crawling the website for updated content
      * @property KnowledgeErrorGroup[] $errors Processing errors encountered during web crawling, grouped by title. Array of error groups, where each group has a title and list of error instances. Only present when crawl errors occurred.
+     * @property WebUrlFilters $urlFilters
      * @property string $fileName Name of the file to be uploaded
      * @property int $fileSize Expected size of the file in bytes
      * @property string $mimeType
@@ -144,6 +154,38 @@ class KnowledgeErrorGroup implements \JsonSerializable
     }
 }
 
+class WebUrlFilters implements \JsonSerializable
+{
+    /**
+     * @property string[] $includePatterns Patterns a URL must match to be crawled. Empty means all URLs.
+     * @property string[] $excludePatterns Patterns that exclude a matching URL from the crawl. Exclusion wins over inclusion.
+    */
+        protected $includePatterns;
+        protected $excludePatterns;
+    public function __construct(array $payload = []) {
+        $this->includePatterns = Values::array_get($payload, 'includePatterns');
+        $this->excludePatterns = Values::array_get($payload, 'excludePatterns');
+    }
+
+    public function toArray(): array
+    {
+        return $this->jsonSerialize();
+    }
+
+    public function jsonSerialize(): array
+    {
+        $jsonString = [
+        ];
+        if (isset($this->includePatterns)) {
+            $jsonString['includePatterns'] = $this->includePatterns;
+        }
+        if (isset($this->excludePatterns)) {
+            $jsonString['excludePatterns'] = $this->excludePatterns;
+        }
+        return $jsonString;
+    }
+}
+
 class KnowledgeSourceTypes implements \JsonSerializable
 {
     /**
@@ -153,6 +195,7 @@ class KnowledgeSourceTypes implements \JsonSerializable
      * @property int $crawlDepth The maximum depth to crawl from the source URL
      * @property string $crawlPeriod Frequency of re-crawling the website for updated content
      * @property KnowledgeErrorGroup[] $errors Processing errors encountered during web crawling, grouped by title. Array of error groups, where each group has a title and list of error instances. Only present when crawl errors occurred.
+     * @property WebUrlFilters $urlFilters
      * @property string $fileName Name of the file to be uploaded
      * @property int $fileSize Expected size of the file in bytes
      * @property string $mimeType
@@ -165,6 +208,7 @@ class KnowledgeSourceTypes implements \JsonSerializable
         protected $crawlDepth;
         protected $crawlPeriod;
         protected $errors;
+        protected $urlFilters;
         protected $fileName;
         protected $fileSize;
         protected $mimeType;
@@ -177,6 +221,7 @@ class KnowledgeSourceTypes implements \JsonSerializable
         $this->crawlDepth = Values::array_get($payload, 'crawlDepth');
         $this->crawlPeriod = Values::array_get($payload, 'crawlPeriod');
         $this->errors = Values::array_get($payload, 'errors');
+        $this->urlFilters = Values::array_get($payload, 'urlFilters');
         $this->fileName = Values::array_get($payload, 'fileName');
         $this->fileSize = Values::array_get($payload, 'fileSize');
         $this->mimeType = Values::array_get($payload, 'mimeType');
@@ -219,6 +264,9 @@ class KnowledgeSourceTypes implements \JsonSerializable
         }
         if (isset($this->errors)) {
             $jsonString['errors'] = $this->errors;
+        }
+        if (isset($this->urlFilters)) {
+            $jsonString['urlFilters'] = $this->urlFilters;
         }
         if (isset($this->importUrl)) {
             $jsonString['importUrl'] = $this->importUrl;

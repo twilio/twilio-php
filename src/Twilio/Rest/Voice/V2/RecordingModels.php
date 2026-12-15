@@ -49,11 +49,22 @@ abstract class RecordingModels
     }
 
     /**
+     * @property string $type The type of media transformation.
+     * @property string $mediaTransformationId The ID of the media transformation.
+     * @property string|null $description The description of the media transformation.
+    */
+    public static function createVoiceV2ConfigurationRecordingMediaTransformation(array $payload = []): VoiceV2ConfigurationRecordingMediaTransformation
+    {
+        return new VoiceV2ConfigurationRecordingMediaTransformation($payload);
+    }
+
+    /**
      * @property string $configurationType The configuration type discriminator. Always \"Recording\" for this resource.
      * @property VoiceV2ConfigurationRecordingCompositionPolicy $compositionPolicy
      * @property VoiceV2ConfigurationRecordingStatusCallback $callRecordingStatusCallback
      * @property VoiceV2ConfigurationRecordingStatusCallback $conferenceRecordingStatusCallback
      * @property VoiceV2ConfigurationRecordingFeature[] $features The features to apply to this recording.
+     * @property VoiceV2ConfigurationRecordingMediaTransformation[] $mediaTransformations The media transformations to apply to this recording.
     */
     public static function createVoiceV2ConfigurationRecordingConfiguration(array $payload = []): VoiceV2ConfigurationRecordingConfiguration
     {
@@ -186,6 +197,44 @@ class VoiceV2ConfigurationRecordingFeature implements \JsonSerializable
     }
 }
 
+class VoiceV2ConfigurationRecordingMediaTransformation implements \JsonSerializable
+{
+    /**
+     * @property string $type The type of media transformation.
+     * @property string $mediaTransformationId The ID of the media transformation.
+     * @property string|null $description The description of the media transformation.
+    */
+        protected $type;
+        protected $mediaTransformationId;
+        protected $description;
+    public function __construct(array $payload = []) {
+        $this->type = Values::array_get($payload, 'type');
+        $this->mediaTransformationId = Values::array_get($payload, 'mediaTransformationId');
+        $this->description = Values::array_get($payload, 'description');
+    }
+
+    public function toArray(): array
+    {
+        return $this->jsonSerialize();
+    }
+
+    public function jsonSerialize(): array
+    {
+        $jsonString = [
+        ];
+        if (isset($this->type)) {
+            $jsonString['type'] = $this->type;
+        }
+        if (isset($this->mediaTransformationId)) {
+            $jsonString['mediaTransformationId'] = $this->mediaTransformationId;
+        }
+        if (isset($this->description)) {
+            $jsonString['description'] = $this->description;
+        }
+        return $jsonString;
+    }
+}
+
 class VoiceV2ConfigurationRecordingConfiguration implements \JsonSerializable
 {
     /**
@@ -194,18 +243,21 @@ class VoiceV2ConfigurationRecordingConfiguration implements \JsonSerializable
      * @property VoiceV2ConfigurationRecordingStatusCallback $callRecordingStatusCallback
      * @property VoiceV2ConfigurationRecordingStatusCallback $conferenceRecordingStatusCallback
      * @property VoiceV2ConfigurationRecordingFeature[] $features The features to apply to this recording.
+     * @property VoiceV2ConfigurationRecordingMediaTransformation[] $mediaTransformations The media transformations to apply to this recording.
     */
         protected $configurationType;
         protected $compositionPolicy;
         protected $callRecordingStatusCallback;
         protected $conferenceRecordingStatusCallback;
         protected $features;
+        protected $mediaTransformations;
     public function __construct(array $payload = []) {
         $this->configurationType = Values::array_get($payload, 'configurationType');
         $this->compositionPolicy = Values::array_get($payload, 'compositionPolicy');
         $this->callRecordingStatusCallback = Values::array_get($payload, 'callRecordingStatusCallback');
         $this->conferenceRecordingStatusCallback = Values::array_get($payload, 'conferenceRecordingStatusCallback');
         $this->features = Values::array_get($payload, 'features');
+        $this->mediaTransformations = Values::array_get($payload, 'mediaTransformations');
     }
 
     public function toArray(): array
@@ -231,6 +283,9 @@ class VoiceV2ConfigurationRecordingConfiguration implements \JsonSerializable
         }
         if (isset($this->features)) {
             $jsonString['features'] = $this->features;
+        }
+        if (isset($this->mediaTransformations)) {
+            $jsonString['mediaTransformations'] = $this->mediaTransformations;
         }
         return $jsonString;
     }

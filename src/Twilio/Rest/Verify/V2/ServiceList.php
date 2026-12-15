@@ -113,6 +113,12 @@ class ServiceList extends ListResource
                 $options['passkeysDiscoverableCredentials'],
             'Passkeys.UserVerification' =>
                 $options['passkeysUserVerification'],
+            'Email.From' =>
+                $options['emailFrom'],
+            'Email.FromName' =>
+                $options['emailFromName'],
+            'Email.TemplateId' =>
+                $options['emailTemplateId'],
             'VerifyEventSubscriptionEnabled' =>
                 Serialize::booleanToString($options['verifyEventSubscriptionEnabled']),
         ]);

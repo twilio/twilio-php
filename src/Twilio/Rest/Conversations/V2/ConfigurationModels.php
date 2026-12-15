@@ -44,6 +44,7 @@ abstract class ConfigurationModels
      * @property CreateConfigurationRequestStatusCallbacks[] $statusCallbacks A list of webhook configurations.
      * @property string[] $intelligenceConfigurationIds A list of Conversational Intelligence configuration IDs.
      * @property bool $memoryExtractionEnabled Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+     * @property string $redactionConfigurationId The ID of the redaction configuration applied to communications in this configuration's conversations.
      * @property CreateConfigurationRequestConversationsV1Bridge $conversationsV1Bridge
     */
     public static function createCreateConfigurationRequest(array $payload = []): CreateConfigurationRequest
@@ -77,6 +78,7 @@ abstract class ConfigurationModels
      * @property UpdateConfigurationRequestStatusCallbacks[] $statusCallbacks
      * @property string[]|null $intelligenceConfigurationIds A list of Conversational Intelligence configuration IDs.
      * @property bool|null $memoryExtractionEnabled Whether memory extraction is enabled for conversations under this configuration.
+     * @property string|null $redactionConfigurationId The ID of the redaction configuration applied to communications in this configuration's conversations.
      * @property PatchConfigurationRequestConversationsV1Bridge $conversationsV1Bridge
     */
     public static function createPatchConfigurationRequest(array $payload = []): PatchConfigurationRequest
@@ -93,6 +95,7 @@ abstract class ConfigurationModels
      * @property UpdateConfigurationRequestStatusCallbacks[] $statusCallbacks
      * @property string[] $intelligenceConfigurationIds A list of Conversational Intelligence configuration IDs.
      * @property bool $memoryExtractionEnabled Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+     * @property string $redactionConfigurationId The ID of the redaction configuration applied to communications in this configuration's conversations.
      * @property CreateConfigurationRequestConversationsV1Bridge $conversationsV1Bridge
     */
     public static function createUpdateConfigurationRequest(array $payload = []): UpdateConfigurationRequest
@@ -179,6 +182,7 @@ class CreateConfigurationRequest implements \JsonSerializable
      * @property CreateConfigurationRequestStatusCallbacks[] $statusCallbacks A list of webhook configurations.
      * @property string[] $intelligenceConfigurationIds A list of Conversational Intelligence configuration IDs.
      * @property bool $memoryExtractionEnabled Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+     * @property string $redactionConfigurationId The ID of the redaction configuration applied to communications in this configuration's conversations.
      * @property CreateConfigurationRequestConversationsV1Bridge $conversationsV1Bridge
     */
         protected $displayName;
@@ -189,6 +193,7 @@ class CreateConfigurationRequest implements \JsonSerializable
         protected $statusCallbacks;
         protected $intelligenceConfigurationIds;
         protected $memoryExtractionEnabled;
+        protected $redactionConfigurationId;
         protected $conversationsV1Bridge;
     public function __construct(array $payload = []) {
         $this->displayName = Values::array_get($payload, 'displayName');
@@ -199,6 +204,7 @@ class CreateConfigurationRequest implements \JsonSerializable
         $this->statusCallbacks = Values::array_get($payload, 'statusCallbacks');
         $this->intelligenceConfigurationIds = Values::array_get($payload, 'intelligenceConfigurationIds');
         $this->memoryExtractionEnabled = Values::array_get($payload, 'memoryExtractionEnabled');
+        $this->redactionConfigurationId = Values::array_get($payload, 'redactionConfigurationId');
         $this->conversationsV1Bridge = Values::array_get($payload, 'conversationsV1Bridge');
     }
 
@@ -234,6 +240,9 @@ class CreateConfigurationRequest implements \JsonSerializable
         }
         if (isset($this->memoryExtractionEnabled)) {
             $jsonString['memoryExtractionEnabled'] = $this->memoryExtractionEnabled;
+        }
+        if (isset($this->redactionConfigurationId)) {
+            $jsonString['redactionConfigurationId'] = $this->redactionConfigurationId;
         }
         if (isset($this->conversationsV1Bridge)) {
             $jsonString['conversationsV1Bridge'] = $this->conversationsV1Bridge;
@@ -311,6 +320,7 @@ class PatchConfigurationRequest implements \JsonSerializable
      * @property UpdateConfigurationRequestStatusCallbacks[] $statusCallbacks
      * @property string[]|null $intelligenceConfigurationIds A list of Conversational Intelligence configuration IDs.
      * @property bool|null $memoryExtractionEnabled Whether memory extraction is enabled for conversations under this configuration.
+     * @property string|null $redactionConfigurationId The ID of the redaction configuration applied to communications in this configuration's conversations.
      * @property PatchConfigurationRequestConversationsV1Bridge $conversationsV1Bridge
     */
         protected $displayName;
@@ -321,6 +331,7 @@ class PatchConfigurationRequest implements \JsonSerializable
         protected $statusCallbacks;
         protected $intelligenceConfigurationIds;
         protected $memoryExtractionEnabled;
+        protected $redactionConfigurationId;
         protected $conversationsV1Bridge;
     public function __construct(array $payload = []) {
         $this->displayName = Values::array_get($payload, 'displayName');
@@ -331,6 +342,7 @@ class PatchConfigurationRequest implements \JsonSerializable
         $this->statusCallbacks = Values::array_get($payload, 'statusCallbacks');
         $this->intelligenceConfigurationIds = Values::array_get($payload, 'intelligenceConfigurationIds');
         $this->memoryExtractionEnabled = Values::array_get($payload, 'memoryExtractionEnabled');
+        $this->redactionConfigurationId = Values::array_get($payload, 'redactionConfigurationId');
         $this->conversationsV1Bridge = Values::array_get($payload, 'conversationsV1Bridge');
     }
 
@@ -366,6 +378,9 @@ class PatchConfigurationRequest implements \JsonSerializable
         }
         if (isset($this->memoryExtractionEnabled)) {
             $jsonString['memoryExtractionEnabled'] = $this->memoryExtractionEnabled;
+        }
+        if (isset($this->redactionConfigurationId)) {
+            $jsonString['redactionConfigurationId'] = $this->redactionConfigurationId;
         }
         if (isset($this->conversationsV1Bridge)) {
             $jsonString['conversationsV1Bridge'] = $this->conversationsV1Bridge;
@@ -385,6 +400,7 @@ class UpdateConfigurationRequest implements \JsonSerializable
      * @property UpdateConfigurationRequestStatusCallbacks[] $statusCallbacks
      * @property string[] $intelligenceConfigurationIds A list of Conversational Intelligence configuration IDs.
      * @property bool $memoryExtractionEnabled Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+     * @property string $redactionConfigurationId The ID of the redaction configuration applied to communications in this configuration's conversations.
      * @property CreateConfigurationRequestConversationsV1Bridge $conversationsV1Bridge
     */
         protected $displayName;
@@ -395,6 +411,7 @@ class UpdateConfigurationRequest implements \JsonSerializable
         protected $statusCallbacks;
         protected $intelligenceConfigurationIds;
         protected $memoryExtractionEnabled;
+        protected $redactionConfigurationId;
         protected $conversationsV1Bridge;
     public function __construct(array $payload = []) {
         $this->displayName = Values::array_get($payload, 'displayName');
@@ -405,6 +422,7 @@ class UpdateConfigurationRequest implements \JsonSerializable
         $this->statusCallbacks = Values::array_get($payload, 'statusCallbacks');
         $this->intelligenceConfigurationIds = Values::array_get($payload, 'intelligenceConfigurationIds');
         $this->memoryExtractionEnabled = Values::array_get($payload, 'memoryExtractionEnabled');
+        $this->redactionConfigurationId = Values::array_get($payload, 'redactionConfigurationId');
         $this->conversationsV1Bridge = Values::array_get($payload, 'conversationsV1Bridge');
     }
 
@@ -440,6 +458,9 @@ class UpdateConfigurationRequest implements \JsonSerializable
         }
         if (isset($this->memoryExtractionEnabled)) {
             $jsonString['memoryExtractionEnabled'] = $this->memoryExtractionEnabled;
+        }
+        if (isset($this->redactionConfigurationId)) {
+            $jsonString['redactionConfigurationId'] = $this->redactionConfigurationId;
         }
         if (isset($this->conversationsV1Bridge)) {
             $jsonString['conversationsV1Bridge'] = $this->conversationsV1Bridge;

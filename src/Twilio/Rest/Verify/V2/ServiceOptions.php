@@ -45,6 +45,9 @@ abstract class ServiceOptions
      * @param string $passkeysAuthenticatorAttachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
      * @param string $passkeysDiscoverableCredentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
      * @param string $passkeysUserVerification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+     * @param string $emailFrom The email address to use as the sender of Verify emails for the service.
+     * @param string $emailFromName The name to display as the sender of Verify emails for the service.
+     * @param string $emailTemplateId The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
      * @param bool $verifyEventSubscriptionEnabled Whether to allow verifications from the service to reach the stream-events sinks if configured
      * @return CreateServiceOptions Options builder
      */
@@ -74,6 +77,9 @@ abstract class ServiceOptions
         string $passkeysAuthenticatorAttachment = Values::NONE,
         string $passkeysDiscoverableCredentials = Values::NONE,
         string $passkeysUserVerification = Values::NONE,
+        string $emailFrom = Values::NONE,
+        string $emailFromName = Values::NONE,
+        string $emailTemplateId = Values::NONE,
         bool $verifyEventSubscriptionEnabled = Values::BOOL_NONE
 
     ): CreateServiceOptions
@@ -103,6 +109,9 @@ abstract class ServiceOptions
             $passkeysAuthenticatorAttachment,
             $passkeysDiscoverableCredentials,
             $passkeysUserVerification,
+            $emailFrom,
+            $emailFromName,
+            $emailTemplateId,
             $verifyEventSubscriptionEnabled
         );
     }
@@ -136,6 +145,9 @@ abstract class ServiceOptions
      * @param string $passkeysAuthenticatorAttachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
      * @param string $passkeysDiscoverableCredentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
      * @param string $passkeysUserVerification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+     * @param string $emailFrom The email address to use as the sender of Verify emails for the service.
+     * @param string $emailFromName The name to display as the sender of Verify emails for the service.
+     * @param string $emailTemplateId The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
      * @param bool $verifyEventSubscriptionEnabled Whether to allow verifications from the service to reach the stream-events sinks if configured
      * @return UpdateServiceOptions Options builder
      */
@@ -166,6 +178,9 @@ abstract class ServiceOptions
         string $passkeysAuthenticatorAttachment = Values::NONE,
         string $passkeysDiscoverableCredentials = Values::NONE,
         string $passkeysUserVerification = Values::NONE,
+        string $emailFrom = Values::NONE,
+        string $emailFromName = Values::NONE,
+        string $emailTemplateId = Values::NONE,
         bool $verifyEventSubscriptionEnabled = Values::BOOL_NONE
 
     ): UpdateServiceOptions
@@ -196,6 +211,9 @@ abstract class ServiceOptions
             $passkeysAuthenticatorAttachment,
             $passkeysDiscoverableCredentials,
             $passkeysUserVerification,
+            $emailFrom,
+            $emailFromName,
+            $emailTemplateId,
             $verifyEventSubscriptionEnabled
         );
     }
@@ -229,6 +247,9 @@ class CreateServiceOptions extends Options
      * @param string $passkeysAuthenticatorAttachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
      * @param string $passkeysDiscoverableCredentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
      * @param string $passkeysUserVerification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+     * @param string $emailFrom The email address to use as the sender of Verify emails for the service.
+     * @param string $emailFromName The name to display as the sender of Verify emails for the service.
+     * @param string $emailTemplateId The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
      * @param bool $verifyEventSubscriptionEnabled Whether to allow verifications from the service to reach the stream-events sinks if configured
      */
     public function __construct(
@@ -257,6 +278,9 @@ class CreateServiceOptions extends Options
         string $passkeysAuthenticatorAttachment = Values::NONE,
         string $passkeysDiscoverableCredentials = Values::NONE,
         string $passkeysUserVerification = Values::NONE,
+        string $emailFrom = Values::NONE,
+        string $emailFromName = Values::NONE,
+        string $emailTemplateId = Values::NONE,
         bool $verifyEventSubscriptionEnabled = Values::BOOL_NONE
 
     ) {
@@ -284,6 +308,9 @@ class CreateServiceOptions extends Options
         $this->options['passkeysAuthenticatorAttachment'] = $passkeysAuthenticatorAttachment;
         $this->options['passkeysDiscoverableCredentials'] = $passkeysDiscoverableCredentials;
         $this->options['passkeysUserVerification'] = $passkeysUserVerification;
+        $this->options['emailFrom'] = $emailFrom;
+        $this->options['emailFromName'] = $emailFromName;
+        $this->options['emailTemplateId'] = $emailTemplateId;
         $this->options['verifyEventSubscriptionEnabled'] = $verifyEventSubscriptionEnabled;
     }
 
@@ -576,6 +603,42 @@ class CreateServiceOptions extends Options
     }
 
     /**
+     * The email address to use as the sender of Verify emails for the service.
+     *
+     * @param string $emailFrom The email address to use as the sender of Verify emails for the service.
+     * @return $this Fluent Builder
+     */
+    public function setEmailFrom(string $emailFrom): self
+    {
+        $this->options['emailFrom'] = $emailFrom;
+        return $this;
+    }
+
+    /**
+     * The name to display as the sender of Verify emails for the service.
+     *
+     * @param string $emailFromName The name to display as the sender of Verify emails for the service.
+     * @return $this Fluent Builder
+     */
+    public function setEmailFromName(string $emailFromName): self
+    {
+        $this->options['emailFromName'] = $emailFromName;
+        return $this;
+    }
+
+    /**
+     * The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
+     *
+     * @param string $emailTemplateId The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
+     * @return $this Fluent Builder
+     */
+    public function setEmailTemplateId(string $emailTemplateId): self
+    {
+        $this->options['emailTemplateId'] = $emailTemplateId;
+        return $this;
+    }
+
+    /**
      * Whether to allow verifications from the service to reach the stream-events sinks if configured
      *
      * @param bool $verifyEventSubscriptionEnabled Whether to allow verifications from the service to reach the stream-events sinks if configured
@@ -630,6 +693,9 @@ class UpdateServiceOptions extends Options
      * @param string $passkeysAuthenticatorAttachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
      * @param string $passkeysDiscoverableCredentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
      * @param string $passkeysUserVerification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+     * @param string $emailFrom The email address to use as the sender of Verify emails for the service.
+     * @param string $emailFromName The name to display as the sender of Verify emails for the service.
+     * @param string $emailTemplateId The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
      * @param bool $verifyEventSubscriptionEnabled Whether to allow verifications from the service to reach the stream-events sinks if configured
      */
     public function __construct(
@@ -659,6 +725,9 @@ class UpdateServiceOptions extends Options
         string $passkeysAuthenticatorAttachment = Values::NONE,
         string $passkeysDiscoverableCredentials = Values::NONE,
         string $passkeysUserVerification = Values::NONE,
+        string $emailFrom = Values::NONE,
+        string $emailFromName = Values::NONE,
+        string $emailTemplateId = Values::NONE,
         bool $verifyEventSubscriptionEnabled = Values::BOOL_NONE
 
     ) {
@@ -687,6 +756,9 @@ class UpdateServiceOptions extends Options
         $this->options['passkeysAuthenticatorAttachment'] = $passkeysAuthenticatorAttachment;
         $this->options['passkeysDiscoverableCredentials'] = $passkeysDiscoverableCredentials;
         $this->options['passkeysUserVerification'] = $passkeysUserVerification;
+        $this->options['emailFrom'] = $emailFrom;
+        $this->options['emailFromName'] = $emailFromName;
+        $this->options['emailTemplateId'] = $emailTemplateId;
         $this->options['verifyEventSubscriptionEnabled'] = $verifyEventSubscriptionEnabled;
     }
 
@@ -987,6 +1059,42 @@ class UpdateServiceOptions extends Options
     public function setPasskeysUserVerification(string $passkeysUserVerification): self
     {
         $this->options['passkeysUserVerification'] = $passkeysUserVerification;
+        return $this;
+    }
+
+    /**
+     * The email address to use as the sender of Verify emails for the service.
+     *
+     * @param string $emailFrom The email address to use as the sender of Verify emails for the service.
+     * @return $this Fluent Builder
+     */
+    public function setEmailFrom(string $emailFrom): self
+    {
+        $this->options['emailFrom'] = $emailFrom;
+        return $this;
+    }
+
+    /**
+     * The name to display as the sender of Verify emails for the service.
+     *
+     * @param string $emailFromName The name to display as the sender of Verify emails for the service.
+     * @return $this Fluent Builder
+     */
+    public function setEmailFromName(string $emailFromName): self
+    {
+        $this->options['emailFromName'] = $emailFromName;
+        return $this;
+    }
+
+    /**
+     * The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
+     *
+     * @param string $emailTemplateId The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
+     * @return $this Fluent Builder
+     */
+    public function setEmailTemplateId(string $emailTemplateId): self
+    {
+        $this->options['emailTemplateId'] = $emailTemplateId;
         return $this;
     }
 
