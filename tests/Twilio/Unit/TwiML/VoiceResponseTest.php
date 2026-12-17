@@ -36,6 +36,13 @@ class VoiceResponseTest extends TwiMLTest {
         $this->compareXml('<Response><generic-node tag="true">Generic Node</generic-node></Response>', $response);
     }
 
+    public function testNullAttributesAreOmitted(): void {
+        $response = new VoiceResponse();
+        $response->say('hi', ['voice' => null, 'language' => 'en']);
+
+        $this->compareXml('<Response><Say language="en">hi</Say></Response>', $response);
+    }
+
     public function testAllowGenericChildrenOfChildNodes(): void {
         $response = new VoiceResponse();
         $response->dial('Content')

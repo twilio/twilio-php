@@ -109,6 +109,9 @@ abstract class TwiML {
         $element = $document->createElement($twiml->name);
 
         foreach ($twiml->attributes as $name => $value) {
+            if ($value === null) {
+                continue;
+            }
             if (\is_bool($value)) {
                 $value = ($value === true) ? 'true' : 'false';
             }
