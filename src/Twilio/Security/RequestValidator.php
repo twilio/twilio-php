@@ -140,9 +140,12 @@ class RequestValidator {
 
         if (!\is_array($data)) {
             // handling if the data was passed through as a string instead of an array of params
-            $queryString = \explode('?', $url);
-            $queryString = $queryString[1];
-            \parse_str($queryString, $params);
+            // the body hash is carried in the query string, so a URL without one has no hash to check against
+            $queryString = \explode('?', $url, 2);
+            $params = [];
+            if (isset($queryString[1])) {
+                \parse_str($queryString[1], $params);
+            }
 
             $validBodyHash = self::compare(self::computeBodyHash($data), Values::array_get($params, 'bodySHA256'));
             $data = [];

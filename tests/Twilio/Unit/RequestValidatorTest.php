@@ -63,6 +63,25 @@ class RequestValidatorTest extends UnitTest {
         $this->assertFalse($isValid);
     }
 
+    public function testValidateBodyWithQuerylessUrlFailsClosedWithoutWarning(): void {
+        $url = 'https://mycompany.com/myapp.php';
+        $signature = $this->validator->computeSignature($url);  // matches the URL, carries no body hash
+
+        $errors = [];
+        \set_error_handler(static function (int $severity, string $message) use (&$errors): bool {
+            $errors[] = $message;
+            return true;
+        });
+        try {
+            $isValid = $this->validator->validate($signature, $url, $this->body);
+        } finally {
+            \restore_error_handler();
+        }
+
+        $this->assertFalse($isValid);
+        $this->assertSame([], $errors, 'validate() emitted: ' . \implode('; ', $errors));
+    }
+
     public function testValidateRemovesPortHttps(): void {
         $url = \str_replace('.com', '.com:1234', $this->url);
         $isValid = $this->validator->validate($this->signature, $url, $this->params);
