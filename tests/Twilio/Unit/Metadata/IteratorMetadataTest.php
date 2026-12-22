@@ -67,6 +67,24 @@ class IteratorMetadataTest extends UnitTest
         $this->assertNull($this->metadata->getHeader('Nonexistent-Header'));
     }
 
+    /** Use the first header value for single reads and retain all raw values. */
+    public function testHeaderValuesFromDifferentTransports(): void
+    {
+        $headers = [
+            'X-Repeated' => [2 => 'first', 7 => 'second'],
+            'X-Empty' => [],
+            'X-Scalar' => '0',
+            'X-Blank' => [''],
+        ];
+        $metadata = self::getTestIteratorMetadata($this->mockIterator, 200, $headers);
+
+        $this->assertSame('first', $metadata->getHeader('X-Repeated'));
+        $this->assertNull($metadata->getHeader('X-Empty'));
+        $this->assertSame('0', $metadata->getHeader('x-scalar'));
+        $this->assertSame('', $metadata->getHeader('X-Blank'));
+        $this->assertSame($headers, $metadata->getHeaders());
+    }
+
     public function testIteratorDelegation(): void
     {
         // Setup expectations for iterator methods

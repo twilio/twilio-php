@@ -12,15 +12,12 @@ use Twilio\InstanceResource;
  */
 class ResourceMetadata
 {
+    use ResponseHeaders;
+
     /**
      * @var InstanceResource
      */
     private $resource;
-
-    /**
-     * @var array<string, string>
-     */
-    private $headers;
 
     /**
      * @var int
@@ -32,7 +29,7 @@ class ResourceMetadata
      *
      * @param ?InstanceResource $resource the resource object (Message, Call, etc.)
      * @param int $statusCode HTTP status code
-     * @param array<string, string> $headers HTTP response headers
+     * @param array<string, string|string[]> $headers HTTP response headers
      */
     public function __construct(
         ?InstanceResource $resource,
@@ -52,16 +49,6 @@ class ResourceMetadata
     }
 
     /**
-     * Get HTTP response headers.
-     *
-     * @return array<string, string>
-     */
-    public function getHeaders(): array
-    {
-        return $this->headers;
-    }
-
-    /**
      * Get HTTP status code.
      *
      * @return int
@@ -69,17 +56,6 @@ class ResourceMetadata
     public function getStatusCode(): int
     {
         return $this->statusCode;
-    }
-
-    /**
-     * Get specific header value.
-     *
-     * @param string $headerName name of the header
-     * @return string|null header value or null if not present
-     */
-    public function getHeader(string $headerName): ?string
-    {
-        return $this->headers[$headerName] ?? null;
     }
 
     /**
