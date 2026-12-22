@@ -16,6 +16,7 @@ use Twilio\AuthStrategy\NoAuthStrategy;
 use Twilio\Exceptions\HttpException;
 use Twilio\Http\File;
 use Twilio\Http\GuzzleClient;
+use Twilio\Rest\Client as RestClient;
 use Twilio\Tests\Unit\UnitTest;
 
 final class GuzzleClientTest extends UnitTest {
@@ -35,6 +36,24 @@ final class GuzzleClientTest extends UnitTest {
         $this->client = new GuzzleClient(new Client([
             'handler' => HandlerStack::create($this->mockHandler),
         ]));
+    }
+
+    /** Verify that the redirect target in a response header is independent of its JSON body. */
+    public function testFetchWithMetadataPreservesRedirectHeaders(): void {
+        $headers = [
+            'Location' => ['https://example.invalid/header'],
+            'Set-Cookie' => ['first=one; Path=/', 'second=two; Path=/'],
+        ];
+        $this->mockHandler->append(new Response(307, $headers, '{"redirect_to":"https://example.invalid/body"}'));
+        $client = new RestClient('AC123', 'unused', null, null, $this->client);
+
+        $metadata = $client->messaging->v1->deactivations()->fetchWithMetadata();
+
+        $this->assertSame(307, $metadata->getStatusCode());
+        $this->assertSame('https://example.invalid/body', $metadata->getResource()->redirectTo);
+        $this->assertSame('https://example.invalid/header', $metadata->getHeader('Location'));
+        $this->assertSame('first=one; Path=/', $metadata->getHeader('set-cookie'));
+        $this->assertSame($headers, $metadata->getHeaders());
     }
 
     public function testPostMethod(): void {

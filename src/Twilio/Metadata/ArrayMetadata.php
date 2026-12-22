@@ -23,7 +23,7 @@ class ArrayMetadata extends IteratorMetadata
      *
      * @param array $array the array returned by read()
      * @param int $statusCode HTTP status code
-     * @param array<string, string> $headers HTTP response headers
+     * @param array<string, string|string[]> $headers HTTP response headers
      */
     public function __construct(
         array $array,

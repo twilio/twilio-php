@@ -12,15 +12,12 @@ use Iterator;
  */
 abstract class IteratorMetadata implements Iterator
 {
+    use ResponseHeaders;
+
     /**
      * @var T
      */
     private $iterator;
-
-    /**
-     * @var array<string, string>
-     */
-    private $headers;
 
     /**
      * @var int
@@ -32,7 +29,7 @@ abstract class IteratorMetadata implements Iterator
      *
      * @param T $iterator the iterator object (Page, Stream etc.)
      * @param int $statusCode HTTP status code
-     * @param array<string, string> $headers HTTP response headers
+     * @param array<string, string|string[]> $headers HTTP response headers
      */
     public function __construct(
         Iterator $iterator,
@@ -54,16 +51,6 @@ abstract class IteratorMetadata implements Iterator
     }
 
     /**
-     * Get HTTP response headers.
-     *
-     * @return array<string, string>
-     */
-    public function getHeaders(): array
-    {
-        return $this->headers;
-    }
-
-    /**
      * Get HTTP status code.
      *
      * @return int
@@ -71,17 +58,6 @@ abstract class IteratorMetadata implements Iterator
     public function getStatusCode(): int
     {
         return $this->statusCode;
-    }
-
-    /**
-     * Get specific header value.
-     *
-     * @param string $headerName name of the header
-     * @return string|null header value or null if not present
-     */
-    public function getHeader(string $headerName): ?string
-    {
-        return $this->headers[$headerName] ?? null;
     }
 
     /**

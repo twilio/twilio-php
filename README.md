@@ -141,6 +141,11 @@ $call = $client->calls("CA42ed11f93dc08b952027ffbc406d0868")->fetch();
 print $call->to;
 ```
 
+Use `fetchWithMetadata()` to get the resource and its HTTP response details together.
+`getHeader($name)` looks up the name case-insensitively and returns the first value or
+`null` if absent. Use `getHeaders()` for the original values, including repeated headers
+such as `Set-Cookie` when the HTTP client preserves them.
+
 ### Iterate through records
 
 The library automatically handles paging for you. Collections, such as `calls` and `messages`, have `read` and `stream` methods that page under the hood. With both `read` and `stream`, you can specify the number of records you want to receive (`limit`) and the maximum size you want each page fetch to be (`pageSize`). The library will then handle the task for you.
