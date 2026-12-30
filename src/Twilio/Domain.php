@@ -4,6 +4,7 @@
 namespace Twilio;
 
 
+use GuzzleHttp\Promise\PromiseInterface;
 use Twilio\Http\Response;
 use Twilio\Rest\Client;
 
@@ -61,6 +62,36 @@ abstract class Domain {
                             ?int $timeout = null): Response {
         $url = $this->absoluteUrl($uri);
         return $this->client->request(
+            $method,
+            $url,
+            $params,
+            $data,
+            $headers,
+            $user,
+            $password,
+            $timeout
+        );
+    }
+
+    /**
+     * Make an asynchronous HTTP request to the domain
+     *
+     * @param string $method HTTP Method to make the request with
+     * @param string $uri Relative uri to make a request to
+     * @param array $params Query string arguments
+     * @param array $data Post form data
+     * @param array $headers HTTP headers to send with the request
+     * @param ?string $user User to authenticate as
+     * @param ?string $password Password
+     * @param ?int $timeout Request timeout
+     * @return PromiseInterface Resolves to the Response for the request
+     */
+    public function requestAsync(string $method, string $uri,
+                                 array $params = [], array $data = [], array $headers = [],
+                                 ?string $user = null, ?string $password = null,
+                                 ?int $timeout = null): PromiseInterface {
+        $url = $this->absoluteUrl($uri);
+        return $this->client->requestAsync(
             $method,
             $url,
             $params,
