@@ -1,12 +1,15 @@
 <?php
 namespace Twilio\Base;
 
+use GuzzleHttp\Promise\PromiseInterface;
 use Twilio\AuthStrategy\AuthStrategy;
 use Twilio\CredentialProvider\CredentialProvider;
 use Twilio\Exceptions\ConfigurationException;
 use Twilio\Exceptions\TwilioException;
+use Twilio\Http\AsyncClient;
 use Twilio\Http\Client as HttpClient;
 use Twilio\Http\CurlClient;
+use Twilio\Http\Response;
 use Twilio\Rest\Api;
 use Twilio\Security\RequestValidator;
 use Twilio\VersionInfo;
@@ -155,6 +158,78 @@ class BaseClient
         ?int $timeout = null,
         ?AuthStrategy $authStrategy = null
     ): \Twilio\Http\Response{
+        $response = $this->getHttpClient()->request(
+            ...$this->prepareRequest($method, $uri, $params, $data, $headers, $username, $password, $timeout, $authStrategy)
+        );
+
+        $this->logResponse($response);
+
+        return $response;
+    }
+
+    /**
+     * Makes an asynchronous request to the Twilio API using the configured http
+     * client, which has to implement \Twilio\Http\AsyncClient
+     * Authentication information is automatically added if none is provided
+     *
+     * @param string $method HTTP Method
+     * @param string $uri Fully qualified url
+     * @param string[] $params Query string parameters
+     * @param string[] $data POST body data
+     * @param string[] $headers HTTP Headers
+     * @param ?string $username User for Authentication
+     * @param ?string $password Password for Authentication
+     * @param ?int $timeout Timeout in seconds
+     * @param ?AuthStrategy $authStrategy AuthStrategy for Authentication
+     * @return PromiseInterface Resolves to the \Twilio\Http\Response from the Twilio API
+     * @throws ConfigurationException When the http client is not asynchronous or
+     *                                credentials are missing
+     */
+    public function requestAsync(
+        string $method,
+        string $uri,
+        array $params = [],
+        array $data = [],
+        array $headers = [],
+        ?string $username = null,
+        ?string $password = null,
+        ?int $timeout = null,
+        ?AuthStrategy $authStrategy = null
+    ): PromiseInterface {
+        $httpClient = $this->getHttpClient();
+        if (!$httpClient instanceof AsyncClient) {
+            throw new ConfigurationException(
+                'Asynchronous requests need an HTTP client that implements ' . AsyncClient::class .
+                ', for example Twilio\Http\GuzzleClient; ' . \get_class($httpClient) . ' does not'
+            );
+        }
+
+        return $httpClient->requestAsync(
+            ...$this->prepareRequest($method, $uri, $params, $data, $headers, $username, $password, $timeout, $authStrategy)
+        )->then(function (Response $response): Response {
+            $this->logResponse($response);
+
+            return $response;
+        });
+    }
+
+    /**
+     * Adds authentication, default headers and the final uri to a request
+     *
+     * @return array Arguments for HttpClient::request() and AsyncClient::requestAsync()
+     * @throws ConfigurationException When credentials are missing
+     */
+    private function prepareRequest(
+        string $method,
+        string $uri,
+        array $params,
+        array $data,
+        array $headers,
+        ?string $username,
+        ?string $password,
+        ?int $timeout,
+        ?AuthStrategy $authStrategy
+    ): array {
         $username = $username ?: $this->username;
         $password = $password ?: $this->password;
         $authStrategy = $authStrategy ?: null;
@@ -172,8 +247,6 @@ class BaseClient
             }
         }
 
-        $logLevel = (getenv('DEBUG_HTTP_TRAFFIC') === 'true' ? 'debug' : $this->getLogLevel());
-
         $headers['User-Agent'] = 'twilio-php/' . VersionInfo::string() .
             ' (' . php_uname("s") . ' ' . php_uname("m") . ')' .
             ' PHP/' . PHP_VERSION;
@@ -190,7 +263,7 @@ class BaseClient
 
         $uri = $this->buildUri($uri);
 
-        if ($logLevel === 'debug') {
+        if ($this->isDebugLogEnabled()) {
             error_log('-- BEGIN Twilio API Request --');
             error_log('Request Method: ' . $method);
             $u = parse_url($uri);
@@ -209,19 +282,12 @@ class BaseClient
             error_log('-- END Twilio API Request --');
         }
 
-        $response = $this->getHttpClient()->request(
-            $method,
-            $uri,
-            $params,
-            $data,
-            $headers,
-            $username,
-            $password,
-            $timeout,
-            $authStrategy
-        );
+        return [$method, $uri, $params, $data, $headers, $username, $password, $timeout, $authStrategy];
+    }
 
-        if ($logLevel === 'debug') {
+    private function logResponse(Response $response): void
+    {
+        if ($this->isDebugLogEnabled()) {
             error_log('Status Code: ' . $response->getStatusCode());
             error_log('Response Headers:');
             $responseHeaders = $response->getHeaders();
@@ -229,8 +295,11 @@ class BaseClient
                 error_log("$key: $value");
             }
         }
+    }
 
-        return $response;
+    private function isDebugLogEnabled(): bool
+    {
+        return getenv('DEBUG_HTTP_TRAFFIC') === 'true' || $this->getLogLevel() === 'debug';
     }
 
     /**

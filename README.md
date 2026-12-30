@@ -398,6 +398,36 @@ print $client->lastResponse->body;
 
 To use a custom HTTP client with this helper library, please see the [advanced example of how to do so](./advanced-examples/custom-http-client.md).
 
+## Make asynchronous requests
+
+Every `create`, `fetch`, `update`, `patch` and `delete` method has an asynchronous variant, for example `createAsync`. It takes the same arguments and returns a [Guzzle promise](https://github.com/guzzle/promises) instead of waiting for the response. The promise resolves to the value the synchronous method returns and rejects with the exception it throws.
+
+Asynchronous requests need an HTTP client that implements `Twilio\Http\AsyncClient`. `Twilio\Http\GuzzleClient` does, the default `CurlClient` does not. Install Guzzle with `composer require guzzlehttp/guzzle` and pass the client:
+
+```php
+<?php
+
+$httpClient = new Twilio\Http\GuzzleClient(new GuzzleHttp\Client());
+$client = new Twilio\Rest\Client($sid, $token, null, null, $httpClient);
+
+$promises = [];
+foreach ($numbers as $to) {
+    $promises[$to] = $client->calls->createAsync($to, $from, ['url' => $url]);
+}
+
+foreach (GuzzleHttp\Promise\Utils::settle($promises)->wait() as $to => $result) {
+    if ($result['state'] === 'fulfilled') {
+        print "$to: " . $result['value']->sid . "\n";
+    } else {
+        print "$to: " . $result['reason']->getMessage() . "\n";
+    }
+}
+```
+
+Requests are only guaranteed to be sent once `wait()` is called. To limit how many run at the same time, create the promises in a generator and pass it to `GuzzleHttp\Promise\Each::ofLimit()`.
+
+Reading lists (`read`, `stream`, `page`) and the `WithMetadata` methods have no asynchronous variant.
+
 ## Docker image
 
 The `Dockerfile` present in this repository and its respective `twilio/twilio-php` Docker image are currently used by Twilio for testing purposes only.

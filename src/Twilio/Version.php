@@ -2,6 +2,7 @@
 
 namespace Twilio;
 
+use GuzzleHttp\Promise\PromiseInterface;
 use Twilio\Exceptions\RestException;
 use Twilio\Exceptions\TwilioException;
 use Twilio\Http\Response;
@@ -54,6 +55,23 @@ abstract class Version {
                             ?int $timeout = null): Response {
         $uri = $this->relativeUri($uri);
         return $this->getDomain()->request(
+            $method,
+            $uri,
+            $params,
+            $data,
+            $headers,
+            $username,
+            $password,
+            $timeout
+        );
+    }
+
+    public function requestAsync(string $method, string $uri,
+                                 array $params = [], array $data = [], array $headers = [],
+                                 ?string $username = null, ?string $password = null,
+                                 ?int $timeout = null): PromiseInterface {
+        $uri = $this->relativeUri($uri);
+        return $this->getDomain()->requestAsync(
             $method,
             $uri,
             $params,
@@ -146,6 +164,41 @@ abstract class Version {
             $timeout
         );
 
+        return $this->checkResponse($response, $operation);
+    }
+
+    /**
+     * Asynchronous variant of handleRequest()
+     *
+     * @return PromiseInterface Resolves to the Response, rejects with the
+     *                          TwilioException handleRequest() would throw
+     * @throws TwilioException When the client is not configured for asynchronous
+     *                         requests or has no credentials
+     */
+    public function handleRequestAsync(string $method, string $uri,
+                                       array $params = [], array $data = [], array $headers = [],
+                                       ?string $operation = "", ?string $username = null, ?string $password = null,
+                                       ?int $timeout = null): PromiseInterface
+    {
+        return $this->requestAsync(
+            $method,
+            $uri,
+            $params,
+            $data,
+            $headers,
+            $username,
+            $password,
+            $timeout
+        )->then(function (Response $response) use ($operation): Response {
+            return $this->checkResponse($response, $operation);
+        });
+    }
+
+    /**
+     * @throws TwilioException
+     */
+    private function checkResponse(Response $response, ?string $operation): Response
+    {
         if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 400) {
             $exceptionHeader = 'Unable to ' . $operation . ' record';
             throw $this->exception($response, $exceptionHeader);

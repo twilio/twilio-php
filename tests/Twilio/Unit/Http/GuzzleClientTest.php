@@ -86,6 +86,17 @@ final class GuzzleClientTest extends UnitTest {
         $this->assertSame([], $response->getHeaders());
     }
 
+    public function testPatchMethodSendsJsonBody(): void {
+        $this->mockHandler->append(new Response());
+        $this->client->request('PATCH', 'https://www.whatever.com', [], ['key' => ['nested' => 'value']], ['Content-Type' => 'application/json']);
+
+        $request = $this->mockHandler->getLastRequest();
+
+        $this->assertSame('PATCH', $request->getMethod());
+        $this->assertSame('{"key":{"nested":"value"}}', $request->getBody()->getContents());
+        $this->assertSame('application/json', $request->getHeaderLine('Content-Type'));
+    }
+
     public function testPostMethodArray(): void {
         $this->mockHandler->append(new Response());
         $response = $this->client->request('POST', 'https://www.whatever.com', [], ['key' => ['value1', 'value2']]);
